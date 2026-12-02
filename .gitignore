@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.txt
+!requirements.txt
+
+# figure output of fig_wedges.py
+fig_wedges.pdf
+fig_wedges.png
