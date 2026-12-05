@@ -8,3 +8,4 @@ rev = "f7f07b9fa9e0ae880ab5ee25997ece2152c55406"
 
 [[lean_lib]]
 name = "LogReg"
+roots = ["LogReg", "LogReg.Statements"]

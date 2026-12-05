@@ -16,8 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {n : ℕ}
 
 /-- Assumption 1 (separable data), with the data given as `z i = y_i x_i`:
-`‖z i‖ ≤ 1`, and a unit vector `e₁` with `⟪z i, e₁⟫ ≥ γ > 0` for all `i`.
-(The paper also takes `γ` maximal; Lemmas 6 and 8 do not need this.) -/
+`‖z i‖ ≤ 1`, and a unit vector `e₁` with `⟪z i, e₁⟫ ≥ γ > 0` for all `i`. -/
 structure Separable (z : Fin n → E) (γ : ℝ) (e₁ : E) : Prop where
   n_pos : 0 < n
   norm_le : ∀ i, ‖z i‖ ≤ 1

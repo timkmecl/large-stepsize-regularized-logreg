@@ -9,7 +9,7 @@ The paper is in [`paper.pdf`](paper.pdf). It studies gradient descent on ℓ2-re
 ## Contents
 
 - [`code/`](code/) holds Python scripts that stress-test the inequalities used in the proofs and reproduce the numerical experiments of Section 8. See [`code/README.md`](code/README.md) for setup and the list of scripts.
-- [`lean/`](lean/) is a Lean 4 project with machine-checked proofs of all results of the paper, with no unproved steps. See [`lean/README.md`](lean/README.md) for the map from the paper's statements to the Lean theorems.
+- [`lean/`](lean/) is a Lean 4 project with machine-checked proofs of all results of the paper, with no unproved steps. [`lean/LogReg/Statements.lean`](lean/LogReg/Statements.lean) states every definition and result of the paper in one file, and [`lean/README.md`](lean/README.md) maps the paper's proofs to the Lean files.
 - [`paper.pdf`](paper.pdf) is the preprint.
 
 ## Quick start

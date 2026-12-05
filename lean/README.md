@@ -8,6 +8,16 @@ Machine-checked proofs, in Lean 4 with Mathlib, of all the results of
 Everything compiles with no `sorry`. `#print axioms` on every main theorem shows only
 Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
+## What is proved
+
+[`LogReg/Statements.lean`](LogReg/Statements.lean) collects, in one file, the definitions
+(objective, GD step, Assumption 1, the constants) and the full statements of Lemma 1,
+Lemmas 6, 8, 9, 11 and 12, Theorems 2–4, Corollary 5 and Proposition 13, each with the
+paper's wording in a comment. Every definition there is restated with `rfl` and every
+result is proved by citing the theorem that proves it, so the file is checked by
+`lake build` and cannot drift from the proofs. To check the formalization against the
+paper, it is enough to read that file.
+
 ## Building
 
 ```bash
@@ -20,7 +30,7 @@ lake build             # about 2 minutes on a laptop
 Toolchain: `leanprover/lean4:v4.37.0-rc2`. Mathlib is pinned in `lake-manifest.json`
 (commit `f7f07b9f`).
 
-## Files (about 10,100 lines)
+## Files (about 10,600 lines)
 
 | File | Contents | Paper |
 | --- | --- | --- |
@@ -49,6 +59,7 @@ Toolchain: `leanprover/lean4:v4.37.0-rc2`. Mathlib is pinned in `lake-manifest.j
 | `LogReg/Theorem4.lean` | The constants `η♯_r, c♯_r, C♯_r` and Theorem 4 | Thm. 4 |
 | `LogReg/Corollary5.lean` | Uniform constants for `r ≤ 3` (`cor5_large`) and the convergence part of Corollary 5 | Cor. 5 |
 | `LogReg/Cor5Rate.lean` | The rate `T(ε)` of Corollary 5, the full statement (`cor5_of_large` for given constants), and the case `d = 3` | Cor. 5 |
+| `LogReg/Statements.lean` | The definitions and the statements of all results of the paper, in one place | all |
 | `LogReg/Hessian.lean` | (F4): `∇²F ⪯ (λ+G)I` along lines (`hessian_le`), with the first and second derivatives of `s ↦ F(w + sh)` | Lemma 1 |
 | `LogReg/Prop13Num.lean` | The constants `ℓ_γ`, `C_b`, `c♯₃`, `C♯₃`, `η♯₃` and the scalar inequalities of App. A.3 (phase length, number of phases, block length, `ε_*`, `λ₁`) | Prop. 13 |
 | `LogReg/Prop13Aux.lean` | Lemma 11 for the blocks (`aux_expl`) and Lemma 12 for `r ≤ 3` (`lemma12_expl`) with explicit constants | Prop. 13 |
