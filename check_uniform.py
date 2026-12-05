@@ -1,4 +1,4 @@
-"""Theorem 9 (Section 7) and Lemma 6 (Section 4) from adversarial initializations: rank-3 data, ||w0|| up to
+"""Theorem 4 (Section 7) and Lemma 8 (Section 4) from adversarial initializations: rank-3 data, ||w0|| up to
 10^4 eta/gamma, stepsizes eta = c/(lambda ln(1/lambda)) with c in {100 c0, 1000 c0} and
 eta = 100 c0/(lambda ln^2(1/lambda)).
 
@@ -9,7 +9,7 @@ Usage: python check_uniform.py [seed] [datasets] [bounded_datasets]
        (paper: seed 0, 6 datasets, 200 bounded datasets; ~10 min)
 
 For each run, track (only while P > theta0, i.e. before entry):
-  - Z_t = ||w - (2eta/gamma) e1||^2 / (eta/gamma)^2 : by Lemma 6 it eventually drops to <= 196
+  - Z_t = ||w - (2eta/gamma) e1||^2 / (eta/gamma)^2 : by Lemma 8 it eventually drops to <= 196
     and then stays <= 196 + 9 rho (<= 201)
   - diagnostics, not claims of the paper: mass in each window of floor(1/(4 rho)) steps after
     the norm reduction (relative to 100 eta/gamma^2), number of large-coefficient steps per

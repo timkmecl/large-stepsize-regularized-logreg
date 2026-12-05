@@ -18,17 +18,17 @@ Every script runs on a laptop CPU. Each accepts an optional argument that sets i
 
 | Script | What it checks | Paper | Default runtime |
 | --- | --- | --- | --- |
-| `check_lemma_c.py [trials]` | Lemma 4: invariance P(w⁺) ≤ θ₀ and descent, with θ₀ = (γ²/16)·min{1, η/n} and the largest shrinkage allowed, in d = 2–5 | Sec. 4, Sec. 8 | ~1 min |
-| `check_stays.py [datasets] [budget]` | Lemma 7, Step 5: stay lengths compared with the bound K, at c = c₀ = γ⁴/256 | Sec. 5, Sec. 8 | ~4 min |
-| `check_lemma_d.py [trajectories]` | Steps 6–7 of Lemma 7: growth a⁺ ≥ (1−ρ)(1+γ²)a and cap a⁺ ≤ 2η/γ at every wedge jump | Sec. 5, Sec. 8 | ~1 min |
+| `check_lemma_c.py [trials]` | Lemma 6: invariance P(w⁺) ≤ θ₀ and descent, with θ₀ = (γ²/16)·min{1, η/n} and the largest shrinkage allowed, in d = 2–5 | Sec. 4, Sec. 8 | ~1 min |
+| `check_stays.py [datasets] [budget]` | Lemma 9, Step 5: stay lengths compared with the bound K, at c = c₀ = γ⁴/256 | Sec. 5, Sec. 8 | ~4 min |
+| `check_lemma_d.py [trajectories]` | Steps 6–7 of Lemma 9: growth a⁺ ≥ (1−ρ)(1+γ²)a and cap a⁺ ≤ 2η/γ at every wedge jump | Sec. 5, Sec. 8 | ~1 min |
 | `global_search.py [seconds] [seed]` | Searches for non-convergent GD trajectories at small λ, with stepsizes up to 0.99 × the local stability threshold | Sec. 8 | 60 s |
 | `rate_table.py [k]` | Iteration counts from w₀ = 0 for λ = 10⁻³ … 10⁻ᵏ (Table 2) | Sec. 8, Table 2 | ~4 min for k = 6 |
 | `check_pwlam.py` | P(w_λ)/θ₀ at η = η_crit/4, and whether GD stays in the stable set | Sec. 8 | ~10 s |
-| `check_norm.py [trials]` | Lemma 6 (norm reduction) from w₀ = 0 in d = 3: ‖w_t − (2η/γ)e₁‖² ≤ 201η²/γ² and ‖w_t‖ ≤ 17η/γ before entry | Sec. 4, Sec. 8 | ~20 s |
+| `check_norm.py [trials]` | Lemma 8(a)–(c) (potential outside the stable set) from w₀ = 0 in d = 3: ‖w_t − (2η/γ)e₁‖² ≤ 201η²/γ² and ‖w_t‖ ≤ 17η/γ before entry | Sec. 4, Sec. 8 | ~20 s |
 | `check_d3_blocks.py [datasets]` | Section 7 on random rank-3 data from w₀ = 0: entry time vs. unregularized, ρτ, ‖w‖ ≤ 17η/γ, block-start properties of Lemma 12, large steps and returns | Sec. 7, Sec. 8 | ~30 s |
 | `check_d3_hard.py [log10_eta_max]` | Worst-case rank-3 instances of Wen–Wen–Teng (150-digit arithmetic), tuned to unregularized and to regularized GD | Sec. 8 | ~40 min for 20 |
-| `check_constants.py` | Arithmetic of Proposition 14 (explicit c♯₃, C♯₃, η♯₃ for rank ≤ 3, every initialization) over a grid of (γ, n) and B | Sec. 7 | <1 s |
-| `check_uniform.py [seed] [datasets] [bounded]` | Theorem 9 and Lemma 6 from adversarial initializations (‖w₀‖ up to 10⁴η/γ) on rank-3 data: entry, norm-reduction potential, mass, separator; then entry from ‖w₀‖ = R₀ ∈ {1, 3, 6} compared with w₀ = 0 | Sec. 7, Sec. 8 | ~10 min |
+| `check_constants.py` | Arithmetic of Proposition 13 (explicit c♯₃, C♯₃, η♯₃ for rank ≤ 3, every initialization) over a grid of (γ, n) and B | Sec. 7 | <1 s |
+| `check_uniform.py [seed] [datasets] [bounded]` | Theorem 4 and Lemma 8 from adversarial initializations (‖w₀‖ up to 10⁴η/γ) on rank-3 data: entry, norm-reduction potential, mass, separator; then entry from ‖w₀‖ = R₀ ∈ {1, 3, 6} compared with w₀ = 0 | Sec. 7, Sec. 8 | ~10 min |
 | `fig_wedges.py [out.pdf]` | Figure 1: wedge switching and entry into the stable set in 2-D (200-digit arithmetic) | Sec. 5, Fig. 1 | ~1 min |
 | `cycle_certify.py` | 60-digit computation of the attracting 2-cycle at moderate λ (ηλ ≈ 1.13) | Sec. 8 | ~5 s |
 
@@ -82,7 +82,7 @@ $ python cycle_certify.py
 cycle multipliers: ['0.07901093485', '0.1784509042'] (both < 1: attracting)
 ```
 
-The paper's runs used `check_lemma_c.py 150000`, `check_norm.py 2000`, `check_d3_blocks.py 300`, `check_d3_hard.py 20`, `check_stays.py 200 50000`, `check_lemma_d.py 400`, four `global_search.py 270 <seed>` runs with seeds 11–14, `rate_table.py 8` and `check_uniform.py 0 6 200`. Runs in `check_stays.py` that have not entered the stable set are still in the first phase of Lemma 7, whose length is about 1/ρ (over 2·10⁷ steps for those runs). That phase is accounted for in Theorem 3.
+The paper's runs used `check_lemma_c.py 150000`, `check_norm.py 2000`, `check_d3_blocks.py 300`, `check_d3_hard.py 20`, `check_stays.py 200 50000`, `check_lemma_d.py 400`, four `global_search.py 270 <seed>` runs with seeds 11–14, `rate_table.py 8` and `check_uniform.py 0 6 200`. Runs in `check_stays.py` that have not entered the stable set are still in the first phase of Lemma 9, whose length is about 1/ρ (over 2·10⁷ steps for those runs). That phase is accounted for in Theorem 3.
 
 ## Notes
 

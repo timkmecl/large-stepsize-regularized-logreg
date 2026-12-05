@@ -1,7 +1,7 @@
-"""Arithmetic check of Proposition 14 (explicit constants of Theorem 9 for rank <= 3, every
+"""Arithmetic check of Proposition 13 (explicit constants of Theorem 4 for rank <= 3, every
 initialization) over a grid of (gamma, n): phase and block length bounds, the shrinkage
 conditions inside Lemma 11, the conditions rho, eps = rho*ell_* <= gamma^2/(272n) and
-c <= gamma^4/4096 of Lemma 12 and Theorem 9, the total time constant, and the largeness
+c <= gamma^4/4096 of Lemma 12 and Theorem 4, the total time constant, and the largeness
 conditions on B = eta/n for all B >= 16384 n/gamma^4 (checked on a logarithmic range).
 
 Usage: python check_constants.py
@@ -31,7 +31,7 @@ for g in [10 ** (-k / 4) for k in range(0, 13)]:          # gamma from 1 down to
         ok &= c3 <= g ** 4 / (4096 * (1 + math.log(64 * n / g ** 2)))
         ok &= c3 <= g ** 6 / (3.6e5 * ell)
         ok &= g ** 6 / (3.6e5 * ell) * (1 + 1367 * ell / g ** 4) <= g ** 2 / 256
-        # conditions of Lemma 12 / Theorem 9: c <= gamma^4/4096, rho <= c, eps <= 2 c Cb
+        # conditions of Lemma 12 / Theorem 4: c <= gamma^4/4096, rho <= c, eps <= 2 c Cb
         ok &= c3 <= g ** 4 / 4096 and c3 <= g ** 4 / 256
         ok &= c3 <= g ** 2 / (272 * n) and 2 * c3 * Cb <= g ** 2 / (272 * n)
         ok &= c3 + 2 * c3 * Cb < 1 / 4

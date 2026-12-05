@@ -1,8 +1,8 @@
-"""Lemma 6 (norm reduction, Section 4) along random d = 3 trajectories from w0 = 0:
+"""Lemma 8(a)-(c) (potential outside the stable set, Section 4) along random d = 3 trajectories from w0 = 0:
     Z_t = |w_t - (2 eta/gamma) e1|^2 <= 201 eta^2/gamma^2  and  |w_t| <= 17 eta/gamma
 for t <= T <= tau = first t with P(w_t) <= theta0 = gamma^2/16 (gamma is the margin of the
 fixed direction e1). From w0 = 0 the potential starts at Z_0 = 4 eta^2/gamma^2 <= 196 eta^2/gamma^2,
-so t_0 = 0 in Lemma 6. rho is drawn up to 1/(2T).
+so t_0 = 0 in Lemma 8. rho is drawn up to 1/(2T).
 
 Usage: python check_norm.py [trials]   (paper: 2000)
 """

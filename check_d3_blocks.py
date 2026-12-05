@@ -2,7 +2,7 @@
 
 For regularized GD from w0 = 0 with c = eta*lam*ln(1/lam) in {c0, 10 c0, 100 c0},
 c0 = gamma^4/256, and tau = first t with P(w_t) <= theta0 = gamma^2/16, we check
-  norm:      max_{t<=tau} |w_t| <= 17 eta/gamma   (Lemma 6),
+  norm:      max_{t<=tau} |w_t| <= 17 eta/gamma   (Lemma 8),
   blocks:    at each block start s (Lemma 12), the set G is proper and nonempty and all alpha_i > 0,
 and we count returns and large steps, and compare tau with the unregularized entry time
 and with 1 + ln B.

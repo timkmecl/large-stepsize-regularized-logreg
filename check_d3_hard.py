@@ -10,7 +10,7 @@ c = c0, 1e3 c0, 1e6 c0 (c0 = gamma^4/256), together with rho*tau8. For the
 unregularized run we also report sigma = 1 + last t with L(w_{t+1}) > L(w_t),
 the end of the oscillation (WWT's sigma_eta). With the regularizer L itself can
 rise late through the shrinkage, so sigma is not reported there.
-Here gamma is about 0.03, so the threshold theta0 = gamma^2/16 of Lemma 4 is
+Here gamma is about 0.03, so the threshold theta0 = gamma^2/16 of Lemma 6 is
 reached only after ~1/gamma^4 further monotone steps; tau8 measures the
 oscillatory phase, which is where regularization could interfere.
 The WWT orbit is unstable, so a perturbation of relative size rho already breaks

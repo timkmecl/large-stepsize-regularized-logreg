@@ -1,4 +1,4 @@
-"""Stress test of Lemma 4 (Section 4): with theta0 = (gamma^2/16) min{1, eta/n} and
+"""Stress test of Lemma 6 (Section 4): with theta0 = (gamma^2/16) min{1, eta/n} and
 the largest shrinkage rho allowed by (K1)-(K2), i.e. rho*ln(2 eta/theta0) <= 2c with
 c = gamma^2 theta0/16, check for random points w with P(w) = eta*G(w) <= theta0 that
   (i)  P(w+) <= theta0                      (invariance)

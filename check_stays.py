@@ -1,4 +1,4 @@
-"""Stay lengths in Lemma 7 (Step 5): along 2-D trajectories with eta >= n and
+"""Stay lengths in Lemma 9 (Step 5): along 2-D trajectories with eta >= n and
 c = eta*lambda*ln(1/lambda) in [c0/2, c0], c0 = gamma^4/256, record the length of
 every completed stay in one wedge (after the first) while P > theta0 = gamma^2/16,
 and compare it with the bound K = 4n/gamma^2 + 2(1+ln 2n)/(gamma^2 theta0) + 3.

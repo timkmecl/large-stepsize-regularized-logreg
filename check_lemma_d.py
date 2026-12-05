@@ -1,4 +1,4 @@
-"""Check of Steps 6-7 of Lemma 7 (Section 5): along 2-D GD trajectories, every
+"""Check of Steps 6-7 of Lemma 9 (Section 5): along 2-D GD trajectories, every
 jump between the wedges W+ = {b >= gamma a/2} and W- = {b <= -gamma a/2}
 satisfies
     a+ >= (1-rho)(1+gamma^2) a     and     a+ <= 2 eta / gamma,
