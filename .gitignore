@@ -1,8 +1,10 @@
+# Python (code/)
 __pycache__/
 *.pyc
-*.txt
-!requirements.txt
+code/*.txt
+!code/requirements.txt
+code/fig_wedges.pdf
+code/fig_wedges.png
 
-# figure output of fig_wedges.py
-fig_wedges.pdf
-fig_wedges.png
+# Lean build output (lean/)
+lean/.lake/
