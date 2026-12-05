@@ -1,0 +1,45 @@
+{
+  "title": "Convergence of large-stepsize gradient descent for regularized logistic regression in two and three dimensions: paper, code and Lean formalization",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-05",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Kmecl, Tim",
+      "affiliation": "University of Ljubljana",
+      "orcid": "0009-0002-9283-3984"
+    }
+  ],
+  "description": "<p>Paper, code and formal proofs for global convergence of gradient descent with large stepsizes on l<sub>2</sub>-regularized logistic regression with linearly separable data. Wu, Marion and Bartlett (NeurIPS 2025) showed that the largest stepsize for local convergence is &eta;<sub>crit</sub> = &Theta;(1/(&lambda; ln(1/&lambda;))) and asked whether gradient descent converges globally for 1/&radic;&lambda; &lesssim; &eta; &lesssim; &eta;<sub>crit</sub>. The paper answers this in two and three dimensions, up to constants: for every stepsize up to c&nbsp;&eta;<sub>crit</sub>, gradient descent converges from every initialization once &lambda; is small, where c depends only on the margin &gamma; and the number of samples. In two dimensions, at the largest such stepsize, it reaches accuracy &epsilon; in O(&gamma;<sup>-4</sup> ln(1/&lambda;)(ln(1/&lambda;) + ln(1/&epsilon;))) steps, polylogarithmic in the condition number.</p><p>The work has three layers: (1) the analysis in the paper (a dimension-free invariant set, a wedge argument in two dimensions, and a transition-time analysis of Wen, Wen and Teng adapted to regularization for data of rank at most three); (2) Python scripts that stress-test the inequalities used in the proofs and reproduce the numerical experiments; (3) a Lean 4 formalization with Mathlib of all results of the paper, including the explicit constants (no sorry, standard axioms only; Lean v4.37.0-rc2, Mathlib commit f7f07b9fa9e0ae880ab5ee25997ece2152c55406). The file <code>lean/LogReg/Statements.lean</code> collects the definitions and the statements of all results in one place.</p><p>Contents: <code>paper.pdf</code> (the preprint), <code>code/</code> (Python implementation) and <code>lean/</code> (Lean project).</p><p>This work was developed with assistance from an AI system (Claude, Anthropic), which helped with the numerical experiments, the drafting of proofs, and their formal verification in Lean. The author has checked all arguments and takes full responsibility for the content.</p>",
+  "keywords": [
+    "gradient descent",
+    "logistic regression",
+    "large stepsize",
+    "edge of stability",
+    "regularization",
+    "global convergence",
+    "Lean 4",
+    "Mathlib",
+    "formal verification"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/timkmecl/large-stepsize-regularized-logreg",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2506.02336",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.01459",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
