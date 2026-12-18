@@ -23,6 +23,7 @@ import LogReg.Thm4Core
 import LogReg.Theorem4
 import LogReg.Corollary5
 import LogReg.Cor5Rate
+import LogReg.HighRank
 import LogReg.Prop13Num
 import LogReg.Prop13Aux
 import LogReg.Prop13

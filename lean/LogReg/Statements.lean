@@ -321,6 +321,22 @@ theorem corollary5_R3 (n : ℕ) (γ : ℝ) (hn : 0 < n) (hγ : 0 < γ) :
           F z lam (w t) - Fstar z lam ≤ ε) :=
   corollary5_dim3 n γ hn hγ
 
+/-- **Remark 16 (higher rank).** For data of rank `r ≥ 3` and `k = r - 2`, at the stepsize
+`η = c♯_r/(λ Λ^k) ≥ η♯_r`, `F(w_t) - F* ≤ ε` for `t ≥ K Λ^k (Λ + ln(1/ε) + ln(2 + ‖w₀‖))`,
+from every initialization. -/
+theorem remark16 (n : ℕ) (γ : ℝ) (r : ℕ) (hn : 0 < n) (hγ : 0 < γ) (hr : 3 ≤ r) :
+    ∃ ηs cs K : ℝ, (n : ℝ) ≤ ηs ∧ 0 < cs ∧ cs ≤ c0 γ ∧ 0 ≤ K ∧
+    ∀ (E : Type u) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+      (z : Fin n → E) (e₁ : E), Separable z γ e₁ →
+      finrank ℝ (Submodule.span ℝ (Set.range z)) = r →
+      ∀ lam : ℝ, 0 < lam → lam ≤ lam0 γ n →
+      ηs ≤ cs / (lam * log (1 / lam) ^ (r - 2)) →
+      ∀ w : ℕ → E, (∀ t, w (t + 1) = gdStep z (cs / (lam * log (1 / lam) ^ (r - 2))) lam (w t)) →
+      ∀ ε : ℝ, 0 < ε → ε ≤ 1 → ∀ t : ℕ,
+        K * log (1 / lam) ^ (r - 2) * (log (1 / lam) + log (1 / ε) + log (2 + ‖w 0‖)) ≤ t →
+        F z lam (w t) - Fstar z lam ≤ ε :=
+  remark_highrank n γ r hn hγ hr
+
 /-- **Proposition 13 (explicit constants for rank at most three).** Theorem 4 holds for every
 `r ≤ 3` with `η♯ = 16384n²/γ⁴`, `c♯ = γ⁸/(10⁸ n (1 + ln n) ℓ_γ)` and
 `C♯ = 1.1·10⁸ n (1 + ln n) ℓ_γ/γ⁸`, and Corollary 5 holds with these constants,

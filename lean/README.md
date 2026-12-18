@@ -12,7 +12,7 @@ Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 [`LogReg/Statements.lean`](LogReg/Statements.lean) collects, in one file, the definitions
 (objective, GD step, Assumption 1, the constants) and the full statements of Lemma 1,
-Lemmas 6, 8, 9, 11 and 12, Theorems 2–4, Corollary 5 and Proposition 13, each with the
+Lemmas 6, 8, 9, 11 and 12, Theorems 2–4, Corollary 5, Proposition 13 and Remark 16, each with the
 paper's wording in a comment. Every definition there is restated with `rfl` and every
 result is proved by citing the theorem that proves it, so the file is checked by
 `lake build` and cannot drift from the proofs. To check the formalization against the
@@ -59,6 +59,7 @@ Toolchain: `leanprover/lean4:v4.37.0-rc2`. Mathlib is pinned in `lake-manifest.j
 | `LogReg/Theorem4.lean` | The constants `η♯_r, c♯_r, C♯_r` and Theorem 4 | Thm. 4 |
 | `LogReg/Corollary5.lean` | Uniform constants for `r ≤ 3` (`cor5_large`) and the convergence part of Corollary 5 | Cor. 5 |
 | `LogReg/Cor5Rate.lean` | The rate `T(ε)` of Corollary 5, the full statement (`cor5_of_large` for given constants), and the case `d = 3` | Cor. 5 |
+| `LogReg/HighRank.lean` | The same rate for data of any rank `r ≥ 3`, at `η = c♯_r/(λΛ^{r-2})` | Rem. 16 |
 | `LogReg/Statements.lean` | The definitions and the statements of all results of the paper, in one place | all |
 | `LogReg/Hessian.lean` | (F4): `∇²F ⪯ (λ+G)I` along lines (`hessian_le`), with the first and second derivatives of `s ↦ F(w + sh)` | Lemma 1 |
 | `LogReg/Prop13Num.lean` | The constants `ℓ_γ`, `C_b`, `c♯₃`, `C♯₃`, `η♯₃` and the scalar inequalities of App. A.3 (phase length, number of phases, block length, `ε_*`, `λ₁`) | Prop. 13 |
@@ -110,6 +111,7 @@ Toolchain: `leanprover/lean4:v4.37.0-rc2`. Mathlib is pinned in `lake-manifest.j
 | **Lemma 12** | `LogReg.lemma12` |
 | **Theorem 4** | `LogReg.theorem4` |
 | **Corollary 5** | `LogReg.corollary5_full` (all claims), `LogReg.corollary5` (convergence), `LogReg.corollary5_dim3` (`d = 3`) |
+| **Remark 16** (rate for rank `r ≥ 3`) | `LogReg.remark_highrank` (`rate_of_large_k`, `time_le_k`, `decay_after_entry`) |
 | Prop. 13: phase length `≤ 1367 ℓ_γ/γ⁴` | `LogReg.Crank1_le`, `LogReg.AuxProcess.rank_one_expl` |
 | Prop. 13: number of phases, block length `C_b ≤ 1.8·10⁵ (1+ln n) ℓ_γ/γ⁶` | `LogReg.n0_le_expl`, `LogReg.rank2_total`, `LogReg.AuxProcess.aux_expl` |
 | Prop. 13: largeness of `B` (`D ≤ B/3`, …) | `LogReg.AuxProcess.big_expl`, `LogReg.B_facts3` |
